@@ -6,4 +6,6 @@ langchain_huggingface
 langchain_groq
 sentence_transformers
 streamlit
-langchain_google_genai
+torch
+torchvision
+sentence-transformers[image]
