@@ -1,5 +1,4 @@
 from langchain_community.document_loaders import GithubFileLoader
-import dotenv
 from langchain_text_splitters import RecursiveCharacterTextSplitter,Language
 from langchain_chroma import Chroma
 from langchain_huggingface import HuggingFaceEmbeddings
@@ -10,8 +9,19 @@ from langchain_core.runnables import RunnableLambda
 from langchain_core.output_parsers import StrOutputParser
 from langchain_classic.retrievers import ContextualCompressionRetriever
 from langchain_classic.retrievers.document_compressors.chain_extract import LLMChainExtractor
-from langchain_google_genai import GoogleGenerativeAIEmbeddings
 import prompts 
+import streamlit as st
+import dotenv
+import os
+
+dotenv.load_dotenv()
+
+def get_key(key):
+    try:
+        return st.secrets[key]
+    except (KeyError, FileNotFoundError):
+        return os.getenv(key)
+
 
 #Prompts
 Retrieving_prompt = prompts.TOOL_SELECTION_PROMPT
@@ -20,18 +30,20 @@ output_prompt = prompts.OUTPUT_PROMPT
 
 
 # Creating all Models and parser
-retriever_api = dotenv.get_key(".env","groq_key")
-chat_api = dotenv.get_key(".env","groq_chat_key")
-embedding_api = dotenv.get_key(".env","gemini_key")
-retriever_llm = ChatGroq(model="openai/gpt-oss-120b",api_key=retriever_api)
-chat_llm = ChatGroq(api_key=chat_api,model="openai/gpt-oss-120b")
+retriever_api = get_key("groq_key")
+chat_api = get_key("groq_chat_key")
+embedding_api = get_key("gemini_key")
+retriever_llm = ChatGroq(
+    model="openai/gpt-oss-120b",api_key=retriever_api)
+chat_llm = ChatGroq(
+    api_key=chat_api,model="openai/gpt-oss-120b")
 embedder = HuggingFaceEmbeddings(model="google/embeddinggemma-2")
 parser = StrOutputParser()
 
 def info_gathering(repo):
 
 # All loaders 
-    api = dotenv.get_key(".env","api_key")
+    api = get_key("api_key")
     loader_python = GithubFileLoader(repo=repo,access_token=api,file_filter=lambda file_path: file_path.endswith((".py", ".pyw", ".pyi", ".pyx")))
     loader_java = GithubFileLoader(repo=repo,access_token=api,file_filter=lambda file_path: file_path.endswith((".java")))
     loader_c = GithubFileLoader(repo=repo,access_token=api,file_filter=lambda file_path: file_path.endswith((".c", ".h", ".cpp", ".cc", ".cxx",".hpp", ".hh", ".hxx")))
