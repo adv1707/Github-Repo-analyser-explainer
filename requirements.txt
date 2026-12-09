@@ -1,0 +1,8 @@
+langchain 
+langchain_community 
+python-dotenv
+langchain_chroma
+langchain_huggingface
+langchain_groq
+sentence_transformers
+streamlit
