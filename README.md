@@ -171,7 +171,7 @@ Once the application starts, open the local URL displayed in your terminal to ac
 - Add support for more programming languages and file formats.
 - Optimize repository processing and vector database creation.
 - Experiment with different embedding models and retrieval techniques.
-- Improve answer accuracy and overall application performance.
+- Rather than using API we could use local models with fast Api that will save use from rate_limit_exceeded error 
 
 ---
 
