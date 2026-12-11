@@ -4,6 +4,10 @@ A **Naive RAG (Retrieval-Augmented Generation)** based project built using **Lan
 
 This project allows users to analyse GitHub repositories by providing their repository name in the `owner/repository` format. Once the repository has been processed using a RAG architecture, users can ask questions about its codebase, and the LLM generates answers based on the retrieved context.
 
+## 🖥️ Application Preview
+
+![GitHub Repository Analyser](assets/Screenshot%202026-12-11%20115321.png)
+
 ## 🌐 Live Demo
 
 You can try the application directly without installing anything on your system:
@@ -48,8 +52,6 @@ Follow these steps to get the project running locally:
 
 ### 1. Clone the Repository
 
-Clone this repository onto your local system:
-
 ```bash
 git clone https://github.com/adv1707/GitHub-Repository-Analyser.git
 ```
@@ -61,8 +63,6 @@ cd GitHub-Repository-Analyser
 ```
 
 ### 2. Create a Virtual Environment
-
-Create a virtual environment to manage project dependencies:
 
 ```bash
 python -m venv venv
@@ -84,8 +84,6 @@ source venv/bin/activate
 
 ### 3. Install Dependencies
 
-Install all the required libraries:
-
 ```bash
 pip install -r requirements.txt
 ```
@@ -106,7 +104,7 @@ groq_chat_key=your_groq_chat_api_key
 
 **For Streamlit Cloud Deployment:**
 
-If you are using the live demo or deploying the application through Streamlit Community Cloud, configure the following secrets in your application's Streamlit Secrets settings:
+Configure the following secrets in your application's Streamlit Secrets settings:
 
 ```toml
 api_key = "your_github_personal_access_token"
@@ -125,8 +123,6 @@ groq_chat_key = "your_groq_chat_api_key"
 Keep your API keys private. Never upload your `.env` file or expose your API keys publicly. Make sure `.env` is included in your `.gitignore` file.
 
 ### 5. Run the Application 🚀
-
-Start the Streamlit application using:
 
 ```bash
 streamlit run app.py
@@ -171,7 +167,7 @@ Once the application starts, open the local URL displayed in your terminal to ac
 - Add support for more programming languages and file formats.
 - Optimize repository processing and vector database creation.
 - Experiment with different embedding models and retrieval techniques.
-- Rather than using API we could use local models with fast Api that will save use from rate_limit_exceeded error 
+- Explore local LLMs with FastAPI to reduce dependence on external APIs and avoid API rate-limit issues.
 
 ---
 
